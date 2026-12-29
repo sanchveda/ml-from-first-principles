@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.egg-info/
+
+# private or not ours to publish
+Docs/
+notes/
+*.pages
