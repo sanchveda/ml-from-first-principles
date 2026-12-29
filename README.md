@@ -1,55 +1,75 @@
 # ML from first principles
 
-Core machine learning built from scratch, from linear regression to GRPO, in NumPy and PyTorch.
+Machine learning built from scratch, from linear regression to GRPO, in NumPy and PyTorch.
 
-Each file covers one topic. The code comes first, and the checks or sample data are at the bottom.
-Run a file directly to try it:
+Each topic is one short file: the idea, the code, and something to run at the bottom.
 
 ```
-python3 mlfp/deep_learning/activations.py
+python3 mlfp/classical/kmeans.py
 ```
 
-## Roadmap
+*This is a work in progress, and some topics are still outlines.*
 
-Work through it in this order. Ticked items are finished.
+## Contents
+
+1. [Classical ML](#1-classical-ml)
+2. [Deep learning](#2-deep-learning)
+3. [Transformers](#3-transformers)
+4. [LLM training](#4-llm-training)
+5. [Inference](#5-inference)
 
 ### 1. Classical ML
-- [x] [Linear regression](mlfp/classical/linear_regression.py)
-- [x] [Logistic regression](mlfp/classical/logistic_regression.py)
-- [x] [K-means](mlfp/classical/kmeans.py)
-- [ ] [PCA with SVD](mlfp/classical/pca.py)
+
+| Topic | What it's about |
+|---|---|
+| [Linear regression](mlfp/classical/linear_regression.py) | Fitting a line with gradient descent |
+| [Logistic regression](mlfp/classical/logistic_regression.py) | Sigmoid, binary cross-entropy and their gradients |
+| [K-means](mlfp/classical/kmeans.py) | Grouping points by alternating assign and update steps |
+| [PCA](mlfp/classical/pca.py) | Finding the main directions in data with SVD |
 
 ### 2. Deep learning
-- [ ] [Stable softmax](mlfp/deep_learning/softmax.py)
-- [ ] [Cross-entropy](mlfp/deep_learning/cross_entropy.py)
-- [ ] [Activations](mlfp/deep_learning/activations.py)
-- [ ] [MLP with manual backprop](mlfp/deep_learning/mlp.py)
-- [ ] [Loss functions](mlfp/deep_learning/losses.py)
-- [ ] [PyTorch training loop](mlfp/deep_learning/training_loop.py)
-- [ ] [Adam](mlfp/deep_learning/optimizers.py)
-- [ ] [LayerNorm and RMSNorm](mlfp/deep_learning/normalization.py)
-- [ ] [InfoNCE](mlfp/deep_learning/infonce.py)
 
-### 3. Transformers: building blocks
-- [ ] [Scaled dot-product attention](mlfp/transformers/attention.py)
-- [ ] [Causal and padding masks](mlfp/transformers/masking.py)
-- [ ] [Multi-head attention](mlfp/transformers/multihead_attention.py)
-- [ ] [Sinusoidal positional encoding](mlfp/transformers/positional.py)
-- [ ] [RoPE](mlfp/transformers/rope.py)
-- [ ] [FFN and SwiGLU](mlfp/transformers/ffn.py)
-- [ ] [Residual connections, pre-norm and post-norm](mlfp/transformers/block.py)
+| Topic | What it's about |
+|---|---|
+| [Softmax](mlfp/deep_learning/softmax.py) | Why the plain formula overflows, and how to fix it |
+| [Cross-entropy](mlfp/deep_learning/cross_entropy.py) | The classification loss and its simple gradient |
+| [Activations](mlfp/deep_learning/activations.py) | Sigmoid to GELU, each with its derivative |
+| [Loss functions](mlfp/deep_learning/losses.py) | MSE, MAE, Huber, hinge, cross-entropy and KL |
+| [MLP](mlfp/deep_learning/mlp.py) | Backpropagation written by hand |
+| [Training loop](mlfp/deep_learning/training_loop.py) | Training and evaluating a model in PyTorch |
+| [Optimizers](mlfp/deep_learning/optimizers.py) | Adam from its update rule |
+| [Normalization](mlfp/deep_learning/normalization.py) | LayerNorm and RMSNorm |
+| [InfoNCE](mlfp/deep_learning/infonce.py) | Contrastive learning from matching pairs |
 
-### 4. Transformers: a complete model
-- [ ] [Decoder-only transformer](mlfp/transformers/transformer.py)
-- [ ] [Character-level tokenizer and batching](mlfp/transformers/tokenizer.py)
-- [ ] [Overfit one batch, then train](mlfp/transformers/train.py)
-- [ ] [Temperature, top-k and top-p sampling](mlfp/inference/sampling.py)
-- [ ] [Grouped-query attention](mlfp/transformers/gqa.py)
-- [ ] [KV caching](mlfp/inference/kv_cache.py)
+### 3. Transformers
 
-### 5. LLM training
-- [ ] [LoRA](mlfp/llm_training/lora.py)
-- [ ] [SFT](mlfp/llm_training/sft.py)
-- [ ] [DPO](mlfp/llm_training/dpo.py)
-- [ ] [PPO objective](mlfp/llm_training/ppo.py)
-- [ ] [GRPO objective](mlfp/llm_training/grpo.py)
+| Topic | What it's about |
+|---|---|
+| [Attention](mlfp/transformers/attention.py) | Queries, keys and values |
+| [Masking](mlfp/transformers/masking.py) | Hiding future tokens and padding |
+| [Multi-head attention](mlfp/transformers/multihead_attention.py) | Several attention heads in parallel |
+| [Positional encoding](mlfp/transformers/positional.py) | Sinusoidal positions |
+| [RoPE](mlfp/transformers/rope.py) | Encoding position by rotating queries and keys |
+| [Feed-forward and SwiGLU](mlfp/transformers/ffn.py) | The layer between attention layers |
+| [Transformer block](mlfp/transformers/block.py) | Residual connections, pre-norm and post-norm |
+| [Decoder-only transformer](mlfp/transformers/transformer.py) | Putting the pieces together |
+| [Tokenizer](mlfp/transformers/tokenizer.py) | Turning characters into batches |
+| [Training](mlfp/transformers/train.py) | Overfitting one batch, then training for real |
+| [Grouped-query attention](mlfp/transformers/gqa.py) | Sharing keys and values between heads |
+
+### 4. LLM training
+
+| Topic | What it's about |
+|---|---|
+| [LoRA](mlfp/llm_training/lora.py) | Fine-tuning with small low-rank updates |
+| [SFT](mlfp/llm_training/sft.py) | Learning from prompt and response pairs |
+| [DPO](mlfp/llm_training/dpo.py) | Learning from preferred and rejected answers |
+| [PPO](mlfp/llm_training/ppo.py) | The clipped policy objective |
+| [GRPO](mlfp/llm_training/grpo.py) | Comparing answers within a group |
+
+### 5. Inference
+
+| Topic | What it's about |
+|---|---|
+| [Sampling](mlfp/inference/sampling.py) | Temperature, top-k and top-p |
+| [KV cache](mlfp/inference/kv_cache.py) | Generating text without repeating work |
