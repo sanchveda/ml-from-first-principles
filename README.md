@@ -31,7 +31,7 @@ python3 mlfp/classical/kmeans.py
 
 | Topic | What it's about |
 |---|---|
-| [Softmax](mlfp/deep_learning/softmax.py) | Why the plain formula overflows, and how to fix it |
+| [Softmax](mlfp/deep_learning/softmax/) | The function, its derivative, and a version that doesn't overflow |
 | [Cross-entropy](mlfp/deep_learning/cross_entropy.py) | The classification loss and its simple gradient |
 | [Activations](mlfp/deep_learning/activations.py) | Sigmoid to GELU, each with its derivative |
 | [Loss functions](mlfp/deep_learning/losses.py) | MSE, MAE, Huber, hinge, cross-entropy and KL |
